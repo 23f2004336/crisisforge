@@ -1,0 +1,235 @@
+{
+  "assumptions_accepted": 91,
+  "by_kind": {
+    "capacity": 2,
+    "communication": 29,
+    "critical_facility": 7,
+    "evacuation_route": 3,
+    "other": 8,
+    "road_closure": 6,
+    "shelter": 7,
+    "staging_area": 2,
+    "timing": 12,
+    "trigger": 15
+  },
+  "gold_locations": [
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "shelter",
+      "id": "shelter_john_marshall_hs",
+      "kinds_used": [
+        "evacuation_route",
+        "shelter"
+      ],
+      "name": "John Marshall High School",
+      "pages": [
+        5,
+        18
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "shelter",
+      "id": "shelter_pat_neff_ms",
+      "kinds_used": [
+        "shelter"
+      ],
+      "name": "Pat Neff Middle School",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "shelter",
+      "id": "shelter_lds_church",
+      "kinds_used": [
+        "shelter"
+      ],
+      "name": "Church of Latter-Day Saints",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "shelter",
+      "id": "shelter_st_johns_baptist",
+      "kinds_used": [
+        "shelter"
+      ],
+      "name": "St. John's Baptist Church",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "critical_facility",
+      "id": "facility_fire_station",
+      "kinds_used": [
+        "critical_facility"
+      ],
+      "name": "Leon Valley Fire Station",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "critical_facility",
+      "id": "facility_city_hall_police",
+      "kinds_used": [
+        "critical_facility"
+      ],
+      "name": "Leon Valley City Hall and Police Department",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "critical_facility",
+      "id": "facility_public_works",
+      "kinds_used": [
+        "critical_facility"
+      ],
+      "name": "Leon Valley Public Works Complex",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "critical_facility",
+      "id": "facility_huebner_well",
+      "kinds_used": [
+        "critical_facility"
+      ],
+      "name": "Huebner Well",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "critical_facility",
+      "id": "facility_grass_hill_well",
+      "kinds_used": [
+        "critical_facility"
+      ],
+      "name": "Grass Hill Well",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "staging_area",
+      "id": "staging_dps_office",
+      "kinds_used": [
+        "staging_area"
+      ],
+      "name": "DPS office",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "captured": true,
+      "captured_with_expected_kind": true,
+      "expected_kind": "staging_area",
+      "id": "staging_nisd_business_office",
+      "kinds_used": [
+        "shelter",
+        "staging_area"
+      ],
+      "name": "NISD business office on Evers",
+      "pages": [
+        12
+      ]
+    }
+  ],
+  "gold_roads": [
+    {
+      "captured": true,
+      "id": "closure_minor",
+      "missing_names": [],
+      "names": [
+        "Poss Road",
+        "Evers Road"
+      ],
+      "page": 9
+    },
+    {
+      "captured": true,
+      "id": "closure_major",
+      "missing_names": [],
+      "names": [
+        "Evers Road",
+        "Poss Road",
+        "Raymond Rimkus Park"
+      ],
+      "page": 12
+    },
+    {
+      "captured": true,
+      "id": "siren_trigger_roads",
+      "missing_names": [],
+      "names": [
+        "Poss Road",
+        "El Verde Road",
+        "Evers Road",
+        "Bandera Road"
+      ],
+      "page": 6
+    }
+  ],
+  "pages_without_assumptions": [
+    {
+      "kind": "blank",
+      "page": 8
+    },
+    {
+      "kind": "text",
+      "page": 11
+    },
+    {
+      "kind": "image",
+      "page": 20
+    }
+  ],
+  "pii_in_statements": [],
+  "plan_id": "8da3da70fbda",
+  "plan_title": "FLOOD EMERGENCY RESPONSE PLAN",
+  "quote_recheck_pypdf": {
+    "checked": 91,
+    "not_refound": [],
+    "refound": 91
+  },
+  "recall": {
+    "locations_captured": 11,
+    "locations_total": 11,
+    "locations_with_expected_kind": 11,
+    "road_items_captured": 3,
+    "road_items_total": 3
+  },
+  "rejected_by_code": {
+    "SCHEMA": 1
+  },
+  "rejected_total": 1,
+  "sources": [
+    "claude_session_api"
+  ],
+  "with_ambiguity_flag": 47
+}

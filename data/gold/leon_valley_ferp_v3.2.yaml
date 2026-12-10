@@ -1,0 +1,151 @@
+# Hand-annotated facts from the Leon Valley Flood Emergency Response Plan (FERP), Version 3.2 (2025).
+# Source: https://www.leonvalleytexas.gov/sites/default/files/fileattachments/planning_amp_zoning/page/2412/2.08a_ferp_2025_version_3.2.pdf
+# Page numbers are PDF page indices (1-based); in this document they equal the printed page numbers.
+# Quotes are copied from the PDF text layer. Curly apostrophes/dashes are normalised to ASCII.
+#
+# Uses:
+#   * M0: which plan locations OpenStreetMap must be able to locate (candidate search).
+#   * M2: the "gold list" for measuring how completely Claude's extraction recovers the plan.
+# This file contains only places and roles, never personal contact details.
+
+document:
+  title: "Flood Emergency Response Plan, Leon Valley, Texas"
+  version: "3.2 - 2025"
+  latest_revision_date: "2025-07-15"
+  pages: 21
+
+locations:
+  - id: shelter_john_marshall_hs
+    kind: shelter
+    role: primary
+    name: "John Marshall High School"
+    address: "8000 Lobo Lane"
+    name_patterns: ["john marshall", "john marshal"]
+    osm_hint: {amenity: school}
+    required_for_m0: true
+    citations:
+      - {page: 5, quote: "Pat Neff Middle School are the primary shelters"}
+      - {page: 18, quote: "The flood safe route to John Marshal High School located at 8000 Lobo Lane"}
+    notes: "Spelled 'John Marshall' on p.4 and 'John Marshal' on p.18."
+
+  - id: shelter_pat_neff_ms
+    kind: shelter
+    role: primary
+    name: "Pat Neff Middle School"
+    address: null  # not stated in the plan
+    name_patterns: ["pat neff", "neff middle"]  # OSM names it "Neff Middle School" (no "Pat")
+    osm_hint: {amenity: school}
+    required_for_m0: true
+    citations:
+      - {page: 5, quote: "School and Pat Neff Middle School are the primary shelters"}
+
+  - id: shelter_lds_church
+    kind: shelter
+    role: accessory_short_term
+    name: "Church of Latter-Day Saints"
+    address: null  # not stated; the plan does not identify a specific building
+    name_patterns: ["latter-day", "latter day", "lds", "church of jesus christ"]
+    osm_hint: {amenity: place_of_worship}
+    required_for_m0: true
+    citations:
+      - {page: 5, quote: "the Church of Latter-Day Saints and St. John's Baptist Church are the accessory and short-term shelters"}
+    notes: "Ambiguous: more than one meeting house may exist nearby; a human must choose in M3."
+
+  - id: shelter_st_johns_baptist
+    kind: shelter
+    role: accessory_short_term
+    name: "St. John's Baptist Church"
+    address: null  # not stated
+    name_patterns: ["st. john", "st john", "saint john"]
+    name_must_also_contain: ["baptist"]
+    osm_hint: {amenity: place_of_worship}
+    required_for_m0: true
+    citations:
+      - {page: 5, quote: "Baptist Church are the accessory and short-term shelters"}
+
+  - id: facility_fire_station
+    kind: critical_facility
+    name: "Leon Valley Fire Station"
+    address: "6300 El Verde Rd"
+    name_patterns: ["fire"]
+    osm_hint: {amenity: fire_station}
+    required_for_m0: true
+    citations:
+      - {page: 16, quote: "6300 El Verde Rd. Leon Valley TX 78238"}
+    plan_states_in_floodplain: true
+
+  - id: facility_city_hall_police
+    kind: critical_facility
+    name: "Leon Valley City Hall and Police Department"
+    address: "6400 El Verde Rd"
+    name_patterns: ["city hall", "police", "leon valley"]
+    osm_hint: {amenity: [townhall, police]}
+    required_for_m0: true
+    citations:
+      - {page: 16, quote: "City Hall and Police Department"}
+      - {page: 16, quote: "6400 El Verde Rd. Leon Valley TX 78238"}
+    plan_states_in_floodplain: true
+
+  - id: facility_public_works
+    kind: critical_facility
+    name: "Leon Valley Public Works Complex"
+    address: "6429 Evers Rd"
+    name_patterns: ["public works"]
+    osm_hint: {}
+    required_for_m0: true
+    citations:
+      - {page: 16, quote: "Public Works Complex"}
+      - {page: 16, quote: "6429 Evers Rd. Leon Valley TX 78238"}
+    plan_states_in_floodplain: true
+
+  - id: facility_huebner_well
+    kind: critical_facility
+    name: "Huebner Well"
+    address: "7520 Huebner Rd"
+    name_patterns: ["huebner well"]
+    osm_hint: {man_made: water_well}
+    required_for_m0: true
+    citations:
+      - {page: 16, quote: "Huebner Well"}
+    plan_states_in_floodplain: true
+
+  - id: facility_grass_hill_well
+    kind: critical_facility
+    name: "Grass Hill Well"
+    address: "6210 Grass Hill Dr"
+    name_patterns: ["grass hill"]
+    osm_hint: {man_made: water_well}
+    required_for_m0: true
+    citations:
+      - {page: 16, quote: "Grass Hill Well"}
+    plan_states_in_floodplain: true
+
+  - id: staging_dps_office
+    kind: staging_area
+    name: "DPS office"
+    address: null
+    name_patterns: ["dps", "department of public safety"]
+    osm_hint: {}
+    required_for_m0: false
+    citations:
+      - {page: 12, quote: "stage at DPS office and NISD business office on Evers"}
+    notes: "Which DPS office is meant is not stated."
+
+  - id: staging_nisd_business_office
+    kind: staging_area
+    name: "NISD business office on Evers"
+    address: null  # 'on Evers' only
+    name_patterns: ["northside", "nisd"]
+    osm_hint: {}
+    required_for_m0: false
+    citations:
+      - {page: 12, quote: "stage at DPS office and NISD business office on Evers"}
+
+road_closures:
+  - {stage: minor, roads: ["Poss Road", "Evers Road"], page: 9, quote: "Close roads; Poss Road and Evers Road."}
+  - {stage: major, roads: ["Evers Road", "Poss Road"], areas: ["Raymond Rimkus Park"], page: 12,
+     quote: "BE AWARE THAT EVERS AND POSS ROADS, AND RAYMOND RIMKUS PARK ARE CLOSED DUE TO HIGH WATER"}
+
+siren_trigger_roads:
+  - {roads: ["Poss Road", "El Verde Road", "Evers Road", "Bandera Road"], page: 6,
+     quote: "creeks are expected to spill onto Poss Road, El Verde Road, Evers Road, and Bandera Road"}

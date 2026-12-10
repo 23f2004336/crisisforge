@@ -1,0 +1,759 @@
+{
+  "hashes": {
+    "status": "pass",
+    "datasets": [
+      {
+        "key": "census_blocks_2020",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "city_boundary",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "dem_1m_listing",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "dem_3dep",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "flood_zones",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "osm_features",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "osm_roads_drive",
+        "exists": true,
+        "matches": true
+      },
+      {
+        "key": "plan_pdf",
+        "exists": true,
+        "matches": true
+      }
+    ]
+  },
+  "storage_crs": {
+    "status": "pass",
+    "layers": [
+      {
+        "layer": "city_boundary",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "analysis_area",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "flood_zones",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "census_blocks_2020",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "roads_edges",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "roads_nodes",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "osm_features_points",
+        "crs": "EPSG:4326",
+        "ok": true
+      },
+      {
+        "layer": "osm_features_polygons",
+        "crs": "EPSG:4326",
+        "ok": true
+      }
+    ]
+  },
+  "floodplain_area": {
+    "status": "warn",
+    "computed_sfha_acres_in_city": 285.1,
+    "published_acres": 319.0,
+    "published_source": "https://leonvalleytexas.gov/node/2392",
+    "relative_difference": -0.1064,
+    "tolerance": 0.1,
+    "city_area_acres": 2217.5,
+    "computed_sfha_share_of_city": 0.1285,
+    "published_share_of_city": 0.144,
+    "floodway_acres_in_city": 114.4,
+    "zone_x_0p2pct_acres_in_city": 35.7,
+    "future_conditions_1pct_acres_in_city": 0.3,
+    "all_mapped_flood_hazard_acres_in_city": 321.1,
+    "all_mapped_vs_published": 0.0064,
+    "acres_in_city_by_FLD_ZONE": {
+      "A": 0.0,
+      "AE": 285.1,
+      "X": 36.0
+    },
+    "method": "Union of flood polygons with SFHA_TF='T', intersected with the Census city boundary, area measured in EPSG:32614 (1 acre = 4046.8564224 m^2)."
+  },
+  "dem": {
+    "status": "pass",
+    "crs": "EPSG:32614",
+    "resolution_m": [
+      2.0,
+      2.0
+    ],
+    "width": 4240,
+    "height": 4146,
+    "cells_inside_city": 2243487,
+    "nodata_share_inside_city": 0.0,
+    "elevation_m_min_median_max": [
+      238.39,
+      260.47,
+      283.26
+    ],
+    "native_1m_tiles_listed": 5,
+    "native_1m_titles": [
+      "USGS 1 Meter 14 x53y326 TX_Hurricane_2018_D18_SUPPLEMENTAL_DRRA",
+      "USGS one meter x53y326 TX Central B2 2017",
+      "USGS one meter x53y327 TX Central B2 2017",
+      "USGS one meter x54y326 TX Central B2 2017",
+      "USGS one meter x54y327 TX Central B2 2017"
+    ]
+  },
+  "census": {
+    "status": "pass",
+    "blocks_in_analysis_area": 806,
+    "pop20_analysis_area": 106094,
+    "pop20_city_by_block_point": 11542,
+    "pop20_city_area_weighted": 11542,
+    "note": "Two estimators shown on purpose; they differ where blocks straddle the boundary."
+  },
+  "roads": {
+    "status": "pass",
+    "nodes": 2148,
+    "edges": 5334,
+    "total_km": 857.4,
+    "share_edges_with_maxspeed_tag": 0.103,
+    "bridge_edges": 60,
+    "plan_roads_present": {
+      "Poss Road": true,
+      "Evers Road": true,
+      "El Verde Road": true,
+      "Bandera Road": true,
+      "Huebner Road": true,
+      "Grass Hill Drive": true,
+      "Lobo Lane": true
+    }
+  },
+  "facilities": {
+    "status": "fail",
+    "required_found": 7,
+    "required_total": 9,
+    "summary": [
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "name": "John Marshall High School",
+        "kind": "shelter",
+        "required_for_m0": true,
+        "candidates_total": 5,
+        "candidates_in_area": 5,
+        "candidates_feature_level": 5,
+        "methods": [
+          "nominatim",
+          "osm_address"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 4
+      },
+      {
+        "location_id": "shelter_pat_neff_ms",
+        "name": "Pat Neff Middle School",
+        "kind": "shelter",
+        "required_for_m0": true,
+        "candidates_total": 1,
+        "candidates_in_area": 1,
+        "candidates_feature_level": 1,
+        "methods": [
+          "osm_name"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 1
+      },
+      {
+        "location_id": "shelter_lds_church",
+        "name": "Church of Latter-Day Saints",
+        "kind": "shelter",
+        "required_for_m0": true,
+        "candidates_total": 2,
+        "candidates_in_area": 2,
+        "candidates_feature_level": 2,
+        "methods": [
+          "nominatim"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 2
+      },
+      {
+        "location_id": "shelter_st_johns_baptist",
+        "name": "St. John's Baptist Church",
+        "kind": "shelter",
+        "required_for_m0": true,
+        "candidates_total": 0,
+        "candidates_in_area": 0,
+        "candidates_feature_level": 0,
+        "methods": [],
+        "found": false,
+        "street_level_only": false,
+        "distinct_places": 0
+      },
+      {
+        "location_id": "facility_fire_station",
+        "name": "Leon Valley Fire Station",
+        "kind": "critical_facility",
+        "required_for_m0": true,
+        "candidates_total": 5,
+        "candidates_in_area": 5,
+        "candidates_feature_level": 5,
+        "methods": [
+          "nominatim",
+          "osm_address",
+          "osm_name"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 3
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "name": "Leon Valley City Hall and Police Department",
+        "kind": "critical_facility",
+        "required_for_m0": true,
+        "candidates_total": 15,
+        "candidates_in_area": 15,
+        "candidates_feature_level": 15,
+        "methods": [
+          "nominatim",
+          "osm_address",
+          "osm_name"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 11
+      },
+      {
+        "location_id": "facility_public_works",
+        "name": "Leon Valley Public Works Complex",
+        "kind": "critical_facility",
+        "required_for_m0": true,
+        "candidates_total": 2,
+        "candidates_in_area": 2,
+        "candidates_feature_level": 0,
+        "methods": [],
+        "found": false,
+        "street_level_only": true,
+        "distinct_places": 0
+      },
+      {
+        "location_id": "facility_huebner_well",
+        "name": "Huebner Well",
+        "kind": "critical_facility",
+        "required_for_m0": true,
+        "candidates_total": 1,
+        "candidates_in_area": 1,
+        "candidates_feature_level": 1,
+        "methods": [
+          "nominatim"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 1
+      },
+      {
+        "location_id": "facility_grass_hill_well",
+        "name": "Grass Hill Well",
+        "kind": "critical_facility",
+        "required_for_m0": true,
+        "candidates_total": 1,
+        "candidates_in_area": 1,
+        "candidates_feature_level": 1,
+        "methods": [
+          "nominatim"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 1
+      },
+      {
+        "location_id": "staging_dps_office",
+        "name": "DPS office",
+        "kind": "staging_area",
+        "required_for_m0": false,
+        "candidates_total": 1,
+        "candidates_in_area": 1,
+        "candidates_feature_level": 1,
+        "methods": [
+          "osm_name"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 1
+      },
+      {
+        "location_id": "staging_nisd_business_office",
+        "name": "NISD business office on Evers",
+        "kind": "staging_area",
+        "required_for_m0": false,
+        "candidates_total": 2,
+        "candidates_in_area": 2,
+        "candidates_feature_level": 2,
+        "methods": [
+          "osm_name"
+        ],
+        "found": true,
+        "street_level_only": false,
+        "distinct_places": 2
+      }
+    ],
+    "candidates": [
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "method": "osm_address",
+        "label": "Marshall High School",
+        "lon": -98.6199137,
+        "lat": 29.5130854,
+        "osm_ref": "way/141027020",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "method": "nominatim",
+        "label": "Marshall High School, 8000, Lobo Lane, San Antonio, Bexar County, Texas, 78240, United States",
+        "lon": -98.6199137,
+        "lat": 29.5130854,
+        "osm_ref": "way/141027020",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=school, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "method": "nominatim",
+        "label": "8000, Lobo Lane, San Antonio, Bexar County, Texas, 78240, United States",
+        "lon": -98.6206043,
+        "lat": 29.5127455,
+        "osm_ref": "node/14225273621",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=bicycle_parking, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "method": "nominatim",
+        "label": "8000, Lobo Lane, San Antonio, Bexar County, Texas, 78240, United States",
+        "lon": -98.6206279,
+        "lat": 29.5134418,
+        "osm_ref": "node/10239179683",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=bench, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_john_marshall_hs",
+        "method": "nominatim",
+        "label": "8000, Lobo Lane, San Antonio, Bexar County, Texas, 78240, United States",
+        "lon": -98.6193047,
+        "lat": 29.512527,
+        "osm_ref": "node/6061763684",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "leisure=sports_centre, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_pat_neff_ms",
+        "method": "osm_name",
+        "label": "Neff Middle School",
+        "lon": -98.5901508,
+        "lat": 29.4841749,
+        "osm_ref": "way/140641935",
+        "inside_analysis_area": true,
+        "inside_city": false,
+        "detail": "amenity=school, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_lds_church",
+        "method": "nominatim",
+        "label": "The Church of Jesus Christ of Latter-Day Saints, Leon Valley, Bexar County, Texas, United States",
+        "lon": -98.6164116,
+        "lat": 29.5057606,
+        "osm_ref": "way/1497708097",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "landuse=religious, rank=24",
+        "precision": "feature"
+      },
+      {
+        "location_id": "shelter_lds_church",
+        "method": "nominatim",
+        "label": "The Church of Jesus Christ of Latter-day Saints, Huebner Road, Leon Valley, Bexar County, Texas, 78240, United States",
+        "lon": -98.6166681,
+        "lat": 29.5059235,
+        "osm_ref": "way/1121605626",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "building=church, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_fire_station",
+        "method": "osm_name",
+        "label": "Firewheel Apartments",
+        "lon": -98.6080264,
+        "lat": 29.5202912,
+        "osm_ref": "way/356475867",
+        "inside_analysis_area": true,
+        "inside_city": false,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_fire_station",
+        "method": "osm_name",
+        "label": "Firestone",
+        "lon": -98.622097,
+        "lat": 29.4983615,
+        "osm_ref": "way/1121606010",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_fire_station",
+        "method": "osm_name",
+        "label": "Leon Valley Fire Department",
+        "lon": -98.6176589,
+        "lat": 29.4908889,
+        "osm_ref": "way/1232243363",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_fire_station",
+        "method": "osm_address",
+        "label": "Leon Valley Fire Department",
+        "lon": -98.6176589,
+        "lat": 29.4908889,
+        "osm_ref": "way/1232243363",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_fire_station",
+        "method": "nominatim",
+        "label": "Leon Valley Fire Department, 6300, El Verde Road, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.6176589,
+        "lat": 29.4908889,
+        "osm_ref": "way/1232243363",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "building=fire_station, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "HealthTexas - Leon Valley",
+        "lon": -98.6121578,
+        "lat": 29.4898053,
+        "osm_ref": "node/12043693840",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=clinic, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Baptist Church",
+        "lon": -98.6442864,
+        "lat": 29.4769448,
+        "osm_ref": "way/134472781",
+        "inside_analysis_area": true,
+        "inside_city": false,
+        "detail": "amenity=place_of_worship, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Elementary School",
+        "lon": -98.6236895,
+        "lat": 29.5031361,
+        "osm_ref": "way/140065158",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=school, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Public Library",
+        "lon": -98.6132364,
+        "lat": 29.5011297,
+        "osm_ref": "way/457230018",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "In Town Suites Leon Valley North",
+        "lon": -98.6171635,
+        "lat": 29.4948246,
+        "osm_ref": "way/460379000",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Post Office",
+        "lon": -98.6261144,
+        "lat": 29.4973305,
+        "osm_ref": "way/460823578",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=post_office, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Conference Center",
+        "lon": -98.6122001,
+        "lat": 29.5014735,
+        "osm_ref": "way/1121600870",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley City Hall",
+        "lon": -98.6164282,
+        "lat": 29.492343,
+        "osm_ref": "way/1232243362",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=townhall, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Fire Department",
+        "lon": -98.6176589,
+        "lat": 29.4908889,
+        "osm_ref": "way/1232243363",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Community Center",
+        "lon": -98.6121825,
+        "lat": 29.5021411,
+        "osm_ref": "way/1582074754",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_name",
+        "label": "Leon Valley Police Station",
+        "lon": -98.6166275,
+        "lat": 29.4921142,
+        "osm_ref": "way/1582953799",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=police, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_address",
+        "label": "Leon Valley City Hall",
+        "lon": -98.6164282,
+        "lat": 29.492343,
+        "osm_ref": "way/1232243362",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "osm_address",
+        "label": "Leon Valley Police Station",
+        "lon": -98.6166275,
+        "lat": 29.4921142,
+        "osm_ref": "way/1582953799",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "nominatim",
+        "label": "Leon Valley City Hall, 6400, El Verde Road, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.6164282,
+        "lat": 29.492343,
+        "osm_ref": "way/1232243362",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=townhall, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_city_hall_police",
+        "method": "nominatim",
+        "label": "Leon Valley Police Station, 6400, El Verde Road, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.6166275,
+        "lat": 29.4921142,
+        "osm_ref": "way/1582953799",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=police, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_public_works",
+        "method": "nominatim",
+        "label": "Evers Road, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.6067916,
+        "lat": 29.4957579,
+        "osm_ref": "way/1510279954",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "highway=secondary, rank=26",
+        "precision": "street"
+      },
+      {
+        "location_id": "facility_public_works",
+        "method": "nominatim",
+        "label": "Evers Road, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.619204,
+        "lat": 29.505246,
+        "osm_ref": "way/125529661",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "highway=residential, rank=26",
+        "precision": "street"
+      },
+      {
+        "location_id": "facility_huebner_well",
+        "method": "nominatim",
+        "label": "7520, Huebner Road, Leon Valley, Bexar County, Texas, 78240, United States",
+        "lon": -98.6169695,
+        "lat": 29.5064429,
+        "osm_ref": "way/1369530359",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "place=house, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "facility_grass_hill_well",
+        "method": "nominatim",
+        "label": "6210, Grass Hill Drive, Seneca Trails, Leon Valley, Bexar County, Texas, 78238, United States",
+        "lon": -98.6107955,
+        "lat": 29.4890102,
+        "osm_ref": "way/15153184",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "place=house, rank=30",
+        "precision": "feature"
+      },
+      {
+        "location_id": "staging_dps_office",
+        "method": "osm_name",
+        "label": "Texas Department of Public Safety Driver License Mega Center",
+        "lon": -98.6171002,
+        "lat": 29.5053084,
+        "osm_ref": "relation/20423870",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "staging_nisd_business_office",
+        "method": "osm_name",
+        "label": "Northside Learning Center",
+        "lon": -98.6184885,
+        "lat": 29.4936791,
+        "osm_ref": "way/140065167",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=school, man_made=nan",
+        "precision": "feature"
+      },
+      {
+        "location_id": "staging_nisd_business_office",
+        "method": "osm_name",
+        "label": "Northside Learning Center",
+        "lon": -98.6182933,
+        "lat": 29.4941865,
+        "osm_ref": "way/292096482",
+        "inside_analysis_area": true,
+        "inside_city": true,
+        "detail": "amenity=nan, man_made=nan",
+        "precision": "feature"
+      }
+    ]
+  }
+}

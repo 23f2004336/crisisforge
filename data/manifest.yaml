@@ -1,0 +1,298 @@
+area_id: leon_valley_tx
+generated_at: '2026-12-10T07:41:39+00:00'
+datasets:
+  analysis_geopackage:
+    title: Analysis GeoPackage for Leon Valley, Texas, USA
+    provenance: DERIVED
+    publisher: CrisisForge data pipeline
+    source_url: scripts/fetch_data.py
+    licence: Derived from the inputs above; OSM-derived layers remain under ODbL.
+    path: processed/leon_valley_tx.gpkg
+    sha256: ac7f44491341d9728367a8906a9a8fe3c4ff63c0d1fd001461d98e9244c328ff
+    retrieved_at: '2026-12-10T07:24:24+00:00'
+    request: {}
+    notes:
+    - Hash changes between runs (GeoPackage embeds timestamps); raw input hashes are
+      the reproducibility anchor.
+  census_blocks_2020:
+    title: 2020 Census tabulation blocks with POP100 / HU100 (TIGERweb)
+    provenance: AUTHORITATIVE
+    publisher: U.S. Census Bureau (TIGERweb)
+    source_url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/12
+    licence: U.S. federal government work (17 U.S.C. 105); no copyright in the U.S.
+    path: raw/census/leon_valley_tx_census2020_blocks.geojson
+    sha256: af8f25377ff1815819845eb1c356375c89efe1b877f6e279759805722e2d44a6
+    retrieved_at: '2026-12-09T11:57:08+00:00'
+    request:
+      layer_id: 12
+      bbox_wgs84:
+      - -98.6530151
+      - 29.4588205
+      - -98.5656353
+      - 29.5336894
+    notes:
+    - 1021 blocks intersect the analysis-area bounding box
+    - POP100 = 2020 Census total population; HU100 = housing units (P.L. 94-171).
+    - 'Equivalent bulk file: https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_48_tabblock20.zip
+      (statewide).'
+  city_boundary:
+    title: 'Census TIGERweb incorporated place boundary: Leon Valley'
+    provenance: AUTHORITATIVE
+    publisher: U.S. Census Bureau (TIGERweb)
+    source_url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query
+    licence: U.S. federal government work (17 U.S.C. 105); no copyright in the U.S.
+    path: raw/boundary/leon_valley_tx_city_boundary.geojson
+    sha256: d9a11e6784601187b4de0a347814ddefbe50d802887779be2f81606902c1144a
+    retrieved_at: '2026-12-09T11:51:06+00:00'
+    request:
+      layer_id: 4
+      layer_name: Incorporated Places
+      parent_group: null
+      where: BASENAME='Leon Valley' AND STATE='48'
+      outFields: NAME,BASENAME,GEOID,STATE,PLACE,FUNCSTAT,AREALAND,AREAWATER,LSADC
+      returnGeometry: 'true'
+      outSR: '4326'
+      f: geojson
+    notes:
+    - Boundary vintage is the TIGERweb current-vintage group; may differ from the
+      city's own GIS.
+  dem_1m_listing:
+    title: USGS TNM listing of native 1 m DEM tiles intersecting the area
+    provenance: AUTHORITATIVE
+    publisher: U.S. Geological Survey, The National Map
+    source_url: https://tnmaccess.nationalmap.gov/api/v1/products
+    licence: U.S. federal government work (17 U.S.C. 105)
+    path: raw/dem/leon_valley_tx_tnm_1m_products.json
+    sha256: 100d03dabc10377946343f3332b4c6f326d4d2ad3e43fec6aa267e0b6d477f5d
+    retrieved_at: '2026-12-09T11:55:44+00:00'
+    request:
+      datasets: Digital Elevation Model (DEM) 1 meter
+      bbox: -98.653015,29.458821,-98.565635,29.533689
+      outputFormat: JSON
+      max: 100
+    notes:
+    - '5 product records returned (total reported: 5).'
+  dem_3dep:
+    title: USGS 3DEP elevation, resampled to 2 m
+    provenance: AUTHORITATIVE
+    publisher: U.S. Geological Survey, 3D Elevation Program
+    source_url: https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage
+    licence: U.S. federal government work (17 U.S.C. 105); no copyright in the U.S.
+    path: raw/dem/leon_valley_tx_3dep_2m.tif
+    sha256: 86bb1f54b0ce3ad68ff8ec83806d1d2c2e5537d0932572b54b49329d5f6440db
+    retrieved_at: '2026-12-09T16:15:40+00:00'
+    request:
+      bboxSR: '32614'
+      imageSR: '32614'
+      format: tiff
+      pixelType: F32
+      noData: '-9999'
+      noDataInterpretation: esriNoDataMatchAny
+      interpolation: RSP_BilinearInterpolation
+      f: image
+      bbox:
+      - 533632.0
+      - 3258886.0
+      - 542112.0
+      - 3267178.0
+      resolution_m: 2.0
+      tile_px: 1500
+      tile_sha256:
+        leon_valley_tx_2m_533632_3258886.tif: 70958d08369cb74185b2911f5849d008a90b2277f3058599b1aa38d9b09c4230
+        leon_valley_tx_2m_536632_3258886.tif: adef4d09c837a7fb6268d9bdad6e2e15236ce7c34f19fe1df17d451c3b60848e
+        leon_valley_tx_2m_539632_3258886.tif: 1ca108c1e65bcce25d18f3e97a5e4d7ae5c605f494c2fe8e636193bd542e51c4
+        leon_valley_tx_2m_533632_3261886.tif: 2283cbb05b21934161bf3892b2554f689840bc7fafd00e2ceb3b1fc0753ec0ec
+        leon_valley_tx_2m_536632_3261886.tif: d3d26606ca0b62875e408b23715bb87b3b30937d8848cb5019c96d8cd7a93daf
+        leon_valley_tx_2m_539632_3261886.tif: 1fd236f6579b4375b6fd4086da5094ee346e14d633e2a544c0d0d7145da39f8e
+        leon_valley_tx_2m_533632_3264886.tif: 55a4391da204a9f657833f87ee55df06d5fac544bc18dda689ba03e548666a7a
+        leon_valley_tx_2m_536632_3264886.tif: 5936cdaf62fe17db333c1cbc09b9fd36e654d03785b1220131517fffc88a0f10
+        leon_valley_tx_2m_539632_3264886.tif: 40bba8eb188097c166c66d279a97224d7a6e76d179323e3a743d87d4857b7559
+    notes:
+    - 'Service copyright text: USGS National Map 3D Elevation Program (3DEP). November
+      24, 2026.'
+    - Dynamic best-available 3DEP mosaic, bilinearly resampled; source lidar resolution
+      may be finer.
+    - Mosaic of 9 exported tiles.
+    - Elevation in metres (NAVD88 per 3DEP).
+  flood_zones:
+    title: FEMA flood hazard zones (S_Fld_Haz_Ar)
+    provenance: AUTHORITATIVE_MIRROR
+    publisher: Esri Living Atlas 'USA Flood Hazard Areas' (derived from FEMA NFHL
+      S_Fld_Haz_Ar, 2025-05-07)
+    source_url: https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0
+    licence: 'Underlying FEMA data: U.S. federal government work. This hosted copy:
+      Esri Master License Agreement terms of use. Not redistributed; fetched per user.'
+    path: raw/flood/leon_valley_tx_esri_nfhl_mirror_flood_zones.geojson
+    sha256: 15506d51ad2a25fc89120b5f8e569ae7e34348a46a9f9c7217daef30bab8d725
+    retrieved_at: '2026-12-09T11:51:39+00:00'
+    request:
+      bbox_wgs84:
+      - -98.6530151
+      - 29.4588205
+      - -98.5656353
+      - 29.5336894
+      spatialRel: intersects
+    notes:
+    - 'FEMA NFHL was unreachable from this network (ConnectionError: HTTPSConnectionPool(host=''hazards.fema.gov'',
+      port=443): Max retries exceeded with url: /arcgis/rest/services/public/NFHL/MapServer?f=json
+      (Caused by ProtocolError(''Connection aborted.'', ConnectionResetError(10054,
+      ''An existing connection was forcibly closed by the remote host'', None); mirror
+      used instead.'
+    - 'Mirror item: https://www.arcgis.com/home/item.html?id=2b245b7f816044d7a779a61a5844be23'
+    - 'Mirror is a reduced set: zones ''Area Not Included'', ''Open Water'', ''D'',
+      ''NP'' and Zone X ''Area of Minimal Flood Hazard'' were removed by Esri.'
+    - Mirror snapshot date 2025-05-07; FEMA may have issued later revisions (LOMRs)
+      for this area.
+    - Mirror is in Esri 'mature support' (retiring Dec 2027).
+    - Re-run from a network that can reach hazards.fema.gov to use the primary source.
+    - 370 polygons intersect the analysis-area bounding box
+  hand_model:
+    title: Synthetic water-stage model (HAND), Scenario B
+    provenance: SYNTHETIC
+    publisher: CrisisForge (computed)
+    source_url: scripts/build_hand.py
+    licence: Derived from USGS 3DEP (public domain) and OSM waterways (ODbL).
+    path: processed/leon_valley_tx_hand.tif
+    sha256: c531266ab5050830a5116b6c03e9caa7eb034dacdc13fbc42a31b76581faec5f
+    retrieved_at: '2026-12-10T07:41:39+00:00'
+    request:
+      params:
+        stream_threshold_km2: 1.0
+        mapped_channels: true
+        channel_min_area_km2: 0.05
+        display_resolution_m: 4.0
+        stage_max_m: 10.0
+        stage_step_m: 0.1
+        sensitivity_thresholds_km2:
+        - 0.5
+        - 1.0
+        - 2.59
+      algorithm: hand-pf-1
+    notes:
+    - SYNTHETIC screening scenario. Not a forecast, not calibrated to any storm, not
+      authoritative.
+    - display PNG sha256 401c09da1701bd749cb118784799b91fcff60de05fb167ab307cee8e6d53aaf5
+  osm_basemap:
+    title: OpenStreetMap waterways and building footprints (basemap)
+    provenance: COMMUNITY
+    publisher: OpenStreetMap contributors via Overpass API
+    source_url: https://overpass-api.de/api
+    licence: 'ODbL 1.0. Attribution: ''(c) OpenStreetMap contributors'', https://www.openstreetmap.org/copyright'
+    path: raw/osm/leon_valley_tx_basemap.geojson
+    sha256: 29b0a0ed771e828ee94020814b8c47fdeec807a1eed48c649784dfb33a8381c6
+    retrieved_at: '2026-12-10T07:24:19+00:00'
+    request:
+      tags:
+        waterway:
+        - river
+        - stream
+        - canal
+        - drain
+        - ditch
+        building: true
+      extent: analysis-area bounding box
+      bbox_wgs84:
+      - -98.653015
+      - 29.458821
+      - -98.565635
+      - 29.533689
+    notes:
+    - 291 waterway features, 26349 building features
+    - 'Community-mapped: completeness is not guaranteed; used for display and as a
+      cross-check only.'
+  osm_features:
+    title: OpenStreetMap facilities and addressed features in the analysis area
+    provenance: COMMUNITY
+    publisher: OpenStreetMap contributors via Overpass API
+    source_url: https://maps.mail.ru/osm/tools/overpass/api
+    licence: 'ODbL 1.0. Attribution: ''(c) OpenStreetMap contributors'', https://www.openstreetmap.org/copyright'
+    path: raw/osm/leon_valley_tx_features.geojson
+    sha256: 5c5218142d9f3c37e1436a472f09768ae9e7343f6af8e9c022f87ff7b1d325f0
+    retrieved_at: '2026-12-09T16:14:38+00:00'
+    request:
+      tags:
+        amenity:
+        - school
+        - place_of_worship
+        - fire_station
+        - police
+        - townhall
+        - community_centre
+        - hospital
+        - clinic
+        - social_facility
+        - shelter
+        man_made:
+        - water_well
+        - water_works
+        - pumping_station
+        - water_tower
+        - storage_tank
+        office:
+        - government
+        addr:housenumber: true
+    notes:
+    - 703 features
+  osm_roads_drive:
+    title: OpenStreetMap drivable road network (OSMnx graph)
+    provenance: COMMUNITY
+    publisher: OpenStreetMap contributors via Overpass API
+    source_url: https://overpass-api.de/api
+    licence: 'ODbL 1.0. Attribution: ''(c) OpenStreetMap contributors'', https://www.openstreetmap.org/copyright'
+    path: raw/osm/leon_valley_tx_drive.graphml
+    sha256: 4cdc04b1331449e4bd5f4351fa98ea52044946fc18a36825a9e5628633bb896f
+    retrieved_at: '2026-12-09T16:09:32+00:00'
+    request:
+      network_type: drive
+      simplify: true
+      truncate_by_edge: true
+      osmnx: 2.2.0
+    notes:
+    - 2148 nodes, 5334 edges
+    - 'Speeds: OSM maxspeed where tagged, otherwise OSMnx per-highway-type mean imputation.'
+  plan_pdf:
+    title: Leon Valley Flood Emergency Response Plan (FERP) v3.2 (2025)
+    provenance: PLAN_STATED
+    publisher: City of Leon Valley, Texas
+    source_url: https://www.leonvalleytexas.gov/sites/default/files/fileattachments/planning_amp_zoning/page/2412/2.08a_ferp_2025_version_3.2.pdf
+    licence: 'Public municipal document. Not redistributed: fetched from the publisher
+      and pinned by SHA-256.'
+    path: raw/plan/leon_valley_tx_ferp.pdf
+    sha256: 8da3da70fbda45dd82ab35374a175e82705388a8650c36d7e06defea2065c4f7
+    retrieved_at: '2026-12-09T11:51:03+00:00'
+    request: {}
+    notes:
+    - 21 pages; 21 with a text layer
+    - 'Contains officials'' names and contact details: redact in screenshots and demos.'
+access_log:
+- at: '2026-12-09T11:51:32+00:00'
+  source: FEMA NFHL
+  url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer
+  reachable: false
+  detail: 'ConnectionError: HTTPSConnectionPool(host=''hazards.fema.gov'', port=443):
+    Max retries exceeded with url: /arcgis/rest/services/public/NFHL/MapServer?f=json
+    (Caused by ProtocolError(''Connection aborted.'', ConnectionResetError(10054,
+    ''An existing connection was forcibly closed by the remote host'', None'
+- at: '2026-12-09T16:09:31+00:00'
+  source: Overpass
+  url: https://overpass-api.de/api
+  reachable: true
+  detail: ok
+- at: '2026-12-09T16:12:44+00:00'
+  source: Overpass
+  url: https://overpass-api.de/api
+  reachable: false
+  detail: 'ConnectTimeout: HTTPSConnectionPool(host=''overpass-api.de'', port=443):
+    Max retries exceeded with url: /api/interpreter (Caused by ConnectTimeoutError(<HTTPSConnection(host=''overpass-api.de'',
+    port=443) at 0x21e83a1c9b0>, ''Connection to overpass-api.de timed out. (connect
+    timeout=300)''))'
+- at: '2026-12-09T16:14:38+00:00'
+  source: Overpass
+  url: https://maps.mail.ru/osm/tools/overpass/api
+  reachable: true
+  detail: ok
+- at: '2026-12-10T07:24:17+00:00'
+  source: Overpass
+  url: https://overpass-api.de/api
+  reachable: true
+  detail: ok

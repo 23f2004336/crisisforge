@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crisisforge-core"
+version = "0.0.1"
+description = "CrisisForge: stress-test emergency flood plans against reproducible geospatial evidence."
+requires-python = ">=3.11"
+dependencies = [
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "pyogrio>=0.9",
+  "osmnx>=2.0",
+  "networkx>=3.2",
+  "rasterio>=1.3",
+  "requests>=2.31",
+  "pyyaml>=6.0",
+  "pypdf>=5.0",
+  # PDF handling. Deliberately not PyMuPDF (AGPL): pdfplumber is MIT, pypdfium2 is BSD-3/Apache-2.0.
+  "pdfplumber>=0.11",
+  "pypdfium2>=4.30",
+  "pillow>=10.0",
+  # API
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "python-multipart>=0.0.9",
+  # MCP server for the Claude Code plugin (M2)
+  "mcp>=2.0",
+  # HAND water-stage model (M4): compiled loops; BSD licence (pysheds/richdem are GPL, so not used)
+  "numba>=0.60",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27", "hypothesis>=6.100"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+markers = [
+  "data: needs the fetched datasets in data/ (run scripts/fetch_data.py first)",
+]

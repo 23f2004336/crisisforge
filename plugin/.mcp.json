@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crisisforge": {
+      "command": "${CRISISFORGE_PYTHON:-python}",
+      "args": ["-m", "crisisforge_mcp"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Fetched and derived data: reproducible from data/manifest.yaml via scripts/fetch_data.py.
+# Third-party files (the plan PDF, OSM extracts, FEMA layers) are never committed.
+data/raw/
+data/processed/
+data/cache/
+data/db/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/state_*/
+.hypothesis/
+*.tsbuildinfo

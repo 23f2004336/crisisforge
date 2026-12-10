@@ -1,0 +1,15 @@
+{
+  "name": "crisisforge",
+  "description": "Stress-test an emergency plan: Claude extracts what it assumes (verbatim, machine-checked quotes), a person verifies, deterministic code checks it against open geodata, and Claude drafts cited summaries and amendments a person must accept. Claude never decides geography.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CrisisForge"
+  },
+  "license": "MIT",
+  "keywords": [
+    "emergency-management",
+    "flood",
+    "mcp",
+    "verification"
+  ]
+}

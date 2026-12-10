@@ -1,0 +1,1732 @@
+{
+ "about": "Assumptions Claude extracted from the Leon Valley FERP v3.2 (AI_EXTRACTED, unverified). scripts/load_seed.py re-submits each one through the same gates as a live extraction, so every quote is re-checked word for word against the PDF you downloaded. No human decision is included.",
+ "plan_id": "8da3da70fbda",
+ "plan_sha256": "8da3da70fbda45dd82ab35374a175e82705388a8650c36d7e06defea2065c4f7",
+ "original_source": "claude_session_api",
+ "assumptions": [
+  {
+   "assumption_id": 1,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 1,
+    "kind": "trigger",
+    "subject": "Plan activation by flood",
+    "statement": "The plan is activated for an affected region of the city when a rainfall event causes a flood.",
+    "quote": "should be activated for an affected region of the City of Leon Valley when a wet weather (rainfall) event results in the occurrence of a flood",
+    "places": [
+     "City of Leon Valley"
+    ],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 2,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 1,
+    "kind": "trigger",
+    "subject": "Activation on upstream action stage",
+    "statement": "The plan is also activated when an action stage is detected in the city or upstream in San Antonio for Huebner Creek or Zarzamora Creek.",
+    "quote": "or when an action stage is detected, either in the City or upstream in San Antonio for either Huebner Creek or Zarzamora Creek",
+    "places": [
+     "San Antonio",
+     "Huebner Creek",
+     "Zarzamora Creek"
+    ],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 3,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 2,
+    "kind": "other",
+    "subject": "Four-step process",
+    "statement": "The plan defines four steps to follow whenever a flood event is detected.",
+    "quote": "Step 1: Event Detection and Level Determination Step 2: Notification and Communication Step 3: Expected Actions Step 4: Termination and Follow-up",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C9"
+    ],
+    "ambiguity": "Step order is inconsistent: this list puts Notification and Communication at step 2 and Expected Actions at step 3, but the step descriptions (pp.2-3) label them the other way round, and Section 2 is Expected Actions while Section 3 is Notification (p.6)."
+   }
+  },
+  {
+   "assumption_id": 4,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 2,
+    "kind": "trigger",
+    "subject": "Four flood event levels",
+    "statement": "FERP Coordinators classify a flood event into one of four levels: alert, minor, moderate or major.",
+    "quote": "a flood event is detected and classified by the FERP Coordinators into one of the following flood event levels:",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 5,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 2,
+    "kind": "other",
+    "subject": "Response SOPs are outside the plan",
+    "statement": "The standard operating procedures of emergency managers and first responders are not part of this plan.",
+    "quote": "the response and evacuation standard operating procedures (SOPs) for emergency managers and first responders (EMA, E911, Fire, Police, and Red Cross) are not included in the FERP.",
+    "places": [],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": "The plan relies on procedures it does not contain, so what those agencies do cannot be checked from this document."
+   }
+  },
+  {
+   "assumption_id": 6,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "timing",
+    "subject": "Annual plan test",
+    "statement": "The plan requires a test of its procedures once a year.",
+    "quote": "An annual test of the FERP procedures is required to ensure continued effectiveness.",
+    "places": [],
+    "numbers": [
+     {
+      "value": "annual",
+      "unit": "test frequency"
+     }
+    ],
+    "checks": [
+     "C9"
+    ],
+    "ambiguity": "The test log on p.21 lists tests dated 02/10/2016, 10/30/2023 and 07/15/2025; by date arithmetic the gaps between them exceed one year."
+   }
+  },
+  {
+   "assumption_id": 7,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "timing",
+    "subject": "Annual plan review",
+    "statement": "The plan requires a review and update once a year, or after the plan is used.",
+    "quote": "This FERP document will require an annual review and update, or after-action following initiation of the FERP",
+    "places": [],
+    "numbers": [
+     {
+      "value": "annual",
+      "unit": "review frequency"
+     }
+    ],
+    "checks": [
+     "C9"
+    ],
+    "ambiguity": "The revision table on p.3 lists revisions dated 10/23/2015, 02/10/2016, 10/30/2023 and 07/15/2025."
+   }
+  },
+  {
+   "assumption_id": 8,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "communication",
+    "subject": "Floodplain Administrator after-hours phone",
+    "statement": "The Floodplain Administrator is to be given a city smart phone for after-hours notifications.",
+    "quote": "Confirm that the Floodplain Administrator is provided with a City of Leon Valley smart phone for after-hours notifications and communications.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 9,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "communication",
+    "subject": "Flood maps posted for the public",
+    "statement": "The flood safe route map, inundation map and flood map are to be posted on the city website.",
+    "quote": "Post the Flood Safe Route map, Inundation Map, and Flood Map on the City website",
+    "places": [],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 10,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "communication",
+    "subject": "Flood information at city buildings",
+    "statement": "Emergency flood information materials are to be provided at the fire station, police station, public works, library and city hall.",
+    "quote": "provide Leon Valley Emergency Flood Information materials at all city buildings (fire station, police station, public works, library, and city hall).",
+    "places": [
+     "fire station",
+     "police station",
+     "public works",
+     "library",
+     "city hall"
+    ],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 11,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 3,
+    "kind": "timing",
+    "subject": "Test run for barricade and inlet time",
+    "statement": "A test run is to balance the time each route needs to clean inlets and install high-water signs and closure barricades.",
+    "quote": "Conduct a test run to balance the time needed for each route to clean inlets and install “high water” sign and street closure barricades.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "No resulting time is stated in the plan."
+   }
+  },
+  {
+   "assumption_id": 12,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "Number of FERP Coordinators",
+    "statement": "The plan has two FERP Coordinators.",
+    "quote": "In the City of Leon Valley there are 2 FERP Coordinators.",
+    "places": [],
+    "numbers": [
+     {
+      "value": "2",
+      "unit": "FERP Coordinators"
+     }
+    ],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": "Only one coordinator is described by title on p.4 (the highest ranking on-duty fire officer); p.13 names the Fire Chief and EMA Director as the coordinators."
+   }
+  },
+  {
+   "assumption_id": 13,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "On-duty fire officer is a FERP Coordinator",
+    "statement": "One FERP Coordinator is the highest ranking on-duty fire officer in charge, who leads rescue and evacuation and makes the Section 2 notifications.",
+    "quote": "FERP Coordinator (Highest ranking Fire Officer in Charge on-duty) – Primarily responsible for leading the rescue and evacuation efforts during a flood event and making notifications listed in Section 2.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": "The notifications are listed in Section 3 (p.6), not Section 2, which is Expected Actions."
+   }
+  },
+  {
+   "assumption_id": 14,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "Emergency Communications Center sends messages",
+    "statement": "The Emergency Communications Center sends pre-scripted messages to the affected public using mass notification software.",
+    "quote": "Using the mass notification software, reverse E911 will be responsible for disseminating pre-scripted messages to the affected public.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 15,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "Flood warning system alerts relayed",
+    "statement": "The communications center notifies the FERP Coordinator, fire department and law enforcement of flood warning system water level alerts.",
+    "quote": "providing notification to FERP Coordinator, Fire Department and Law Enforcement of flood warning system water level alerts",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 16,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "Public Information Officer",
+    "statement": "The Public Safety Public Information Officer gives information to the media and the public.",
+    "quote": "responsible for disseminating information to the media and affecting the public in the City of Leon Valley.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 17,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 4,
+    "kind": "communication",
+    "subject": "Red Cross provides shelter and food",
+    "statement": "The American Red Cross is the city's emergency source for shelter and food.",
+    "quote": "The American Red Cross is the City of Leon Valley’s emergency source for shelter and food.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": "The plan says the agreement is in the city's emergency plan, which is not part of this document, so the agreement and any capacity cannot be checked."
+   }
+  },
+  {
+   "assumption_id": 18,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "shelter",
+    "subject": "John Marshall High School",
+    "statement": "John Marshall High School is a primary shelter.",
+    "quote": "School and Pat Neff Middle School are the primary shelters;",
+    "places": [
+     "Pat Neff Middle School"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "The name starts at the bottom of p.4 ('John Marshall High') and continues on p.5; p.18 spells it 'John Marshal'. No capacity is stated."
+   }
+  },
+  {
+   "assumption_id": 19,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "shelter",
+    "subject": "Pat Neff Middle School",
+    "statement": "Pat Neff Middle School is a primary shelter.",
+    "quote": "School and Pat Neff Middle School are the primary shelters;",
+    "places": [
+     "Pat Neff Middle School"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "No address and no capacity are stated."
+   }
+  },
+  {
+   "assumption_id": 20,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "shelter",
+    "subject": "Church of Latter-Day Saints",
+    "statement": "The Church of Latter-Day Saints is an accessory and short-term shelter.",
+    "quote": "the Church of Latter-Day Saints and St. John’s Baptist Church are the accessory and short-term shelters.",
+    "places": [
+     "Church of Latter-Day Saints"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "No address is given, so it is not clear which building is meant. No capacity is stated."
+   }
+  },
+  {
+   "assumption_id": 21,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "shelter",
+    "subject": "St. John's Baptist Church",
+    "statement": "St. John's Baptist Church is an accessory and short-term shelter.",
+    "quote": "the Church of Latter-Day Saints and St. John’s Baptist Church are the accessory and short-term shelters.",
+    "places": [
+     "St. John's Baptist Church"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "No address is given. No capacity is stated."
+   }
+  },
+  {
+   "assumption_id": 22,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "communication",
+    "subject": "VIA provides emergency transportation",
+    "statement": "VIA Metropolitan Transportation is the city's source for emergency transportation.",
+    "quote": "VIA Metropolitan Transportation is the city’s source for emergency transportation.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": "The plan says the agreement is in the city's emergency plan, which is not part of this document."
+   }
+  },
+  {
+   "assumption_id": 23,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "communication",
+    "subject": "Floodplain Administrator supplies GIS data",
+    "statement": "The Floodplain Administrator provides GIS data on flood depths and flood-safe routes as needed.",
+    "quote": "The Planning Department Floodplain Administrator is responsible for providing GIS data (flood depths and flood-safe routes) as needed,",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 24,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "timing",
+    "subject": "Post-event summary within 7 days",
+    "statement": "After an event ends, the FERP Coordinators write a summary of observations and activities within 7 days.",
+    "quote": "Once the flood event is terminated, the FERP Coordinators are responsible to develop (within 7 days), an accurate summary document of the field observation and activities of the event.",
+    "places": [],
+    "numbers": [
+     {
+      "value": "7",
+      "unit": "days"
+     }
+    ],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 25,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "communication",
+    "subject": "Red Cross leads damage assessment",
+    "statement": "The Red Cross leads the damage assessment team, supported by the fire and public works departments.",
+    "quote": "The Red Cross will be leading the damage assessment team (DAT) and supported by the Fire and Public Works Departments.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 26,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "timing",
+    "subject": "Readiness checks twice a year",
+    "statement": "During a flood event and at least twice a year the FERP Coordinators run readiness checks.",
+    "quote": "During a flood event and at least two times per year, the FERP Coordinators will:",
+    "places": [],
+    "numbers": [
+     {
+      "value": "two",
+      "unit": "times per year"
+     }
+    ],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 27,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "capacity",
+    "subject": "Pre-deployed high water signs and barricades",
+    "statement": "The coordinators confirm an adequate number of high water signs and barricades are pre-deployed.",
+    "quote": "Confirm adequate number of “High Water” signs and barricades are pre-deployed.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "'Adequate number' and the sign locations are not defined."
+   }
+  },
+  {
+   "assumption_id": 28,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "communication",
+    "subject": "Notification list maintained",
+    "statement": "The coordinators confirm the contact information on the Flood Event Notification List is current.",
+    "quote": "Confirm the contact information is current on the Flood Event Notification List.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": "The list itself is not included in this document."
+   }
+  },
+  {
+   "assumption_id": 29,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "trigger",
+    "subject": "Event detection by sensors and Bexar Flood",
+    "statement": "The city detects events using its flood sensors and Bexar Flood monitoring, correlated with its inundation maps.",
+    "quote": "The City of Leon Valley correlates its High Sierra flood sensors and Bexar Flood (www.bexarflood.org) monitoring with its Flood Inundation Maps,",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 30,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 5,
+    "kind": "trigger",
+    "subject": "Event level basis",
+    "statement": "Event levels are based on creek gauges, the guide-stage triggers, NWS forecasts and the inundation maps.",
+    "quote": "Flood event levels are based on Leon Valley water level creek gauges, the triggering events in the guide stages found in this document, and flood forecast information provided by the NWS,",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "The plan gives no gauge readings or depths for any level."
+   }
+  },
+  {
+   "assumption_id": 31,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "trigger",
+    "subject": "Flood Warning Siren roads",
+    "statement": "The Flood Warning Siren is sounded when creeks are expected to spill onto Poss Road, El Verde Road, Evers Road and Bandera Road.",
+    "quote": "The Flood Warning Siren will be sounded when creeks are expected to spill onto Poss Road, El Verde Road, Evers Road, and Bandera Road.",
+    "places": [
+     "Poss Road",
+     "El Verde Road",
+     "Evers Road",
+     "Bandera Road"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 32,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "trigger",
+    "subject": "Siren sounds at road level",
+    "statement": "The siren is expected to sound when creek water reaches the level of the roads and/or before it reaches homes.",
+    "quote": "the Flood Warning Siren is expected to sound when the water level from the creeks reach the level of the roads and/or before they reach homes.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "The siren is called 'Flood Warning' here and on p.12 but 'Flood Watch' on p.10, and the stage at which it sounds is unclear: p.6 ties it to creeks reaching roads, p.10 and p.12 tie it to the moderate and major stages."
+   }
+  },
+  {
+   "assumption_id": 33,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "communication",
+    "subject": "Command Center communications",
+    "statement": "Flood communications go by cell phone, mass notification and radio, or among the Flood Event Team in the Leon Valley Command Center.",
+    "quote": "All flood event communications are conducted via cell phones, mass notification system (via E911), and public safety radio system or among members of the Flood Event Team assembled in the Leon Valley Command Center.",
+    "places": [
+     "Leon Valley Command Center"
+    ],
+    "numbers": [],
+    "checks": [
+     "C10"
+    ],
+    "ambiguity": "The location of the Command Center is not stated."
+   }
+  },
+  {
+   "assumption_id": 34,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "communication",
+    "subject": "Public notified by mass notification and social media",
+    "statement": "The affected public is notified by the E911 mass notification software and social media.",
+    "quote": "The affected public will be notified using E911’s mass notification software, by social media (Facebook, Twitter, Nextdoor, and City Website).",
+    "places": [],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 35,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "capacity",
+    "subject": "Messages limited to 140 characters",
+    "statement": "Pre-scripted messages are expected to be shortened to 140 characters for social media.",
+    "quote": "It is expected that this message will be abbreviated to 140 characters to be broadcasted using social media",
+    "places": [],
+    "numbers": [
+     {
+      "value": "140",
+      "unit": "characters"
+     }
+    ],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 36,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "communication",
+    "subject": "Sheriff's dispatch authorised for telephone notification",
+    "statement": "The Bexar County Sheriff's Dispatch Center is authorised to use the enhanced telephone notification system.",
+    "quote": "The Bexar County Sheriff’s Dispatch Center has approval and is authorized to use the enhanced telephone notification system.",
+    "places": [
+     "Bexar County Sheriff's Dispatch Center"
+    ],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 37,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "other",
+    "subject": "Weather radios for vulnerable sites",
+    "statement": "Group homes, assisted living homes, residents in known flooding areas and schools should have a NOAA Weather Radio.",
+    "quote": "All Group homes, community homes, assisted living homes, residents along a known flooding areas and schools should have a NOAA Weather Radio Receiver on hand.",
+    "places": [],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": "The plan does not say who checks this."
+   }
+  },
+  {
+   "assumption_id": 38,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "trigger",
+    "subject": "Alert stage triggers",
+    "statement": "The alert stage is triggered by a forecast of an alert-stage flood level or a report of upstream creeks flowing.",
+    "quote": "Observation that Alert Stage Flood level is forecasted • Report of upstream creeks flowing",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 39,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "timing",
+    "subject": "Alert stage action time of 10 minutes",
+    "statement": "The alert stage actions carry an expected time delivery of 10 minutes.",
+    "quote": "Expected Actions - Alert Stage Flood Event (Expected Time Delivery – 10 minutes)",
+    "places": [],
+    "numbers": [
+     {
+      "value": "10",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "'Expected Time Delivery' is not defined: it may mean time to complete the actions or time to deliver the notice."
+   }
+  },
+  {
+   "assumption_id": 40,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "evacuation_route",
+    "subject": "Flood-safe routes confirmed at alert stage",
+    "statement": "At the alert stage the FERP Coordinator confirms the flood-safe routes are clear.",
+    "quote": "FERP Coordinator confirms flood-safe routes are clear.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C5"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 41,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "other",
+    "subject": "High water signs and barricades installed",
+    "statement": "At the alert stage crews install high water signs and street barricades where needed.",
+    "quote": "Confirm Crews have installed “high water” signs and street barricades where needed",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "The roads where they are needed are not listed."
+   }
+  },
+  {
+   "assumption_id": 42,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "other",
+    "subject": "Community and Conference Centers occupancy",
+    "statement": "At the alert stage the occupancy of the Community and Conference Centers is checked.",
+    "quote": "Check occupancy of the Community and Conference Centers",
+    "places": [
+     "Community and Conference Centers"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "These centers are not defined or located elsewhere in the plan, and it is not stated whether they are shelters."
+   }
+  },
+  {
+   "assumption_id": 43,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "communication",
+    "subject": "Status reported through BCSO Dispatch",
+    "statement": "Status is reported with first alarm companies through the Bexar County Sheriff's Office dispatch.",
+    "quote": "Report status with 1st alarm companies through BCSO Dispatch",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 44,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 7,
+    "kind": "road_closure",
+    "subject": "Alert announcement areas of concern",
+    "statement": "The alert-stage announcement names Poss, Evers and El Verde roads as areas of concern.",
+    "quote": "THE AREAS OF CONCERN INCLUDE POSS, EVERS, AND EL VERDE ROADS.",
+    "places": [
+     "POSS",
+     "EVERS",
+     "EL VERDE"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2"
+    ],
+    "ambiguity": "The alert announcement on p.15 lists only Poss and Evers Roads, without El Verde."
+   }
+  },
+  {
+   "assumption_id": 45,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 9,
+    "kind": "trigger",
+    "subject": "Minor stage sensor trigger",
+    "statement": "The minor stage is triggered by an automatic water alert from one or more flood sensors.",
+    "quote": "Automatic Water Alert notification from 1 or more flood sensors",
+    "places": [],
+    "numbers": [
+     {
+      "value": "1",
+      "unit": "flood sensors"
+     }
+    ],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 46,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 9,
+    "kind": "trigger",
+    "subject": "Water at pavilion on Poss Road",
+    "statement": "The minor stage is triggered by water at the roadway to the small pavilion on Poss Road.",
+    "quote": "Water at roadway to small pavilion on Poss road",
+    "places": [
+     "Poss road"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C8"
+    ],
+    "ambiguity": "The pavilion's location is not otherwise identified."
+   }
+  },
+  {
+   "assumption_id": 47,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 9,
+    "kind": "timing",
+    "subject": "Minor stage action time of 15 minutes",
+    "statement": "The minor stage actions carry an expected time delivery of 15 minutes.",
+    "quote": "Expected Actions - Minor Stage Flood Event (Expected Time Delivery – 15 minutes)",
+    "places": [],
+    "numbers": [
+     {
+      "value": "15",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "'Expected Time Delivery' is not defined."
+   }
+  },
+  {
+   "assumption_id": 48,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 9,
+    "kind": "road_closure",
+    "subject": "Close Poss Road and Evers Road",
+    "statement": "At the minor stage the city closes Poss Road and Evers Road.",
+    "quote": "Close roads; Poss Road and Evers Road.",
+    "places": [
+     "Poss Road",
+     "Evers Road"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 49,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 9,
+    "kind": "road_closure",
+    "subject": "Minor announcement areas of concern",
+    "statement": "The minor-stage announcement names Poss and Evers as areas of concern.",
+    "quote": "THE AREAS OF CONCERN INCLUDE POSS AND EVERS.",
+    "places": [
+     "POSS",
+     "EVERS"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 50,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "trigger",
+    "subject": "Moderate stage triggers",
+    "statement": "The moderate stage is triggered by witnessed voluntary self-evacuation of homes or water on roadways.",
+    "quote": "Witnessed voluntary self-evacuation of homes. • Water level on roadways",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "No water depth is given for 'water level on roadways'."
+   }
+  },
+  {
+   "assumption_id": 51,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "timing",
+    "subject": "Moderate stage action time of 10 minutes",
+    "statement": "The moderate stage actions carry an expected time delivery of 10 minutes.",
+    "quote": "Expected Actions -Moderate Stage Flood Event (Expected Time Delivery – 10 minutes)",
+    "places": [],
+    "numbers": [
+     {
+      "value": "10",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "'Expected Time Delivery' is not defined."
+   }
+  },
+  {
+   "assumption_id": 52,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "trigger",
+    "subject": "Flood Watch siren at moderate stage",
+    "statement": "At the moderate stage a Flood Watch siren is sounded.",
+    "quote": "Sound Flood Watch siren",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "The siren is called 'Flood Warning' on p.6 and p.12."
+   }
+  },
+  {
+   "assumption_id": 53,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "communication",
+    "subject": "Command Center staff on standby",
+    "statement": "At the moderate stage Command Center staff are placed on standby.",
+    "quote": "Place Leon Valley Command Center staff on standby as needed.",
+    "places": [
+     "Leon Valley Command Center"
+    ],
+    "numbers": [],
+    "checks": [
+     "C10"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 54,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "shelter",
+    "subject": "Shelters on standby: NISD and churches",
+    "statement": "At the moderate stage shelters are placed on standby, described as NISD and churches.",
+    "quote": "Place shelters on standby (NISD, and churches)",
+    "places": [
+     "NISD"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "The plan does not say which NISD schools and churches; p.5 names two schools and two churches as shelters but not that NISD schools are those. No capacity is stated."
+   }
+  },
+  {
+   "assumption_id": 55,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "communication",
+    "subject": "Via Transit on standby",
+    "statement": "At the moderate stage Via Transit is placed on standby, with an estimate for special needs transport through the Bexar County EOC.",
+    "quote": "Place Via Transit on standby – include estimate for special needs transport through Bexar County EOC",
+    "places": [
+     "Bexar County EOC"
+    ],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 56,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "communication",
+    "subject": "Road closures notified to Via and NISD",
+    "statement": "All road closures are notified to Via Transit Dispatch and the NISD police dispatcher.",
+    "quote": "Notify all road closures to the entities listed below.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6",
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 57,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "communication",
+    "subject": "BCSO and BCFA notified",
+    "statement": "The Bexar County Sheriff's Office and the Bexar County Fire Marshal dispatch are notified of actions.",
+    "quote": "Notify BCSO and BCFA Dispatch of actions.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 58,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "road_closure",
+    "subject": "Moderate announcement areas of concern",
+    "statement": "The moderate-stage announcement names Poss and Evers roads as areas of concern.",
+    "quote": "THE AREAS OF CONCERN INCLUDE POSS AND EVERS ROADS.",
+    "places": [
+     "POSS",
+     "EVERS"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 59,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 10,
+    "kind": "other",
+    "subject": "Six inches of water can move a car",
+    "statement": "The public message states that as little as six inches of water can move a car.",
+    "quote": "AS LITTLE AS SIX INCHES OF WATER CAN MOVE A CAR.",
+    "places": [],
+    "numbers": [
+     {
+      "value": "SIX",
+      "unit": "inches"
+     }
+    ],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 60,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "trigger",
+    "subject": "Major stage triggers",
+    "statement": "The major stage is triggered by water at a red reflective flood level indicator at any location, or a report of major flooding.",
+    "quote": "Water is at RED reflective Flood level indicator at any location. • Report of major flooding in low-lying areas",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "The locations of the red indicators are not given."
+   }
+  },
+  {
+   "assumption_id": 61,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "timing",
+    "subject": "Major stage action time of 10 minutes",
+    "statement": "The major stage actions carry an expected time delivery of 10 minutes.",
+    "quote": "Expected Actions - Major Stage Flood Event (Expected Time Delivery – 10 minutes)",
+    "places": [],
+    "numbers": [
+     {
+      "value": "10",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "'Expected Time Delivery' is not defined."
+   }
+  },
+  {
+   "assumption_id": 62,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "trigger",
+    "subject": "Flood Warning siren at major stage",
+    "statement": "At the major stage the Flood Warning siren is sounded.",
+    "quote": "Sound Flood Warning siren.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": "Called 'Flood Watch' at the moderate stage on p.10."
+   }
+  },
+  {
+   "assumption_id": 63,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "shelter",
+    "subject": "Shelter plan activated: NISD and churches",
+    "statement": "At the major stage the shelter plan is activated based on need, described as NISD and churches.",
+    "quote": "Activate shelter plan based on need (NISD, and churches)",
+    "places": [
+     "NISD"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C3"
+    ],
+    "ambiguity": "The plan does not say which NISD facilities and churches. No capacity is stated."
+   }
+  },
+  {
+   "assumption_id": 64,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "staging_area",
+    "subject": "DPS office",
+    "statement": "Via transportation is requested to stage at the DPS office.",
+    "quote": "Request Via Transportation to stage at DPS office and NISD business office on Evers",
+    "places": [
+     "DPS office"
+    ],
+    "numbers": [],
+    "checks": [
+     "C7"
+    ],
+    "ambiguity": "Which DPS office is meant, and its address, are not stated."
+   }
+  },
+  {
+   "assumption_id": 65,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "staging_area",
+    "subject": "NISD business office on Evers",
+    "statement": "Via transportation is requested to stage at the NISD business office on Evers.",
+    "quote": "Request Via Transportation to stage at DPS office and NISD business office on Evers",
+    "places": [
+     "NISD business office on Evers"
+    ],
+    "numbers": [],
+    "checks": [
+     "C7"
+    ],
+    "ambiguity": "Only 'on Evers' is given, no street number; the plan also says Evers Road is closed at this stage (p.12), which may affect access."
+   }
+  },
+  {
+   "assumption_id": 66,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "road_closure",
+    "subject": "Major stage closures",
+    "statement": "At the major stage Evers Road, Poss Road and Raymond Rimkus Park are closed due to high water.",
+    "quote": "BE AWARE THAT EVERS AND POSS ROADS, AND RAYMOND RIMKUS PARK ARE CLOSED DUE TO HIGH WATER.",
+    "places": [
+     "EVERS AND POSS ROADS",
+     "RAYMOND RIMKUS PARK"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C7",
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 67,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "communication",
+    "subject": "Public address announcements",
+    "statement": "At the major stage crews drive through affected areas announcing pre-scripted evacuation messages.",
+    "quote": "Drive through and announce pre-scripted evacuation messages in areas affected.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 68,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "communication",
+    "subject": "Door to door if no siren",
+    "statement": "Messages go door to door if there is no siren.",
+    "quote": "Also include driving street route announcing over PA system pre-scripted message (Door to door if no siren).",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 69,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 12,
+    "kind": "communication",
+    "subject": "Notification Flow Chart reference",
+    "statement": "At the major stage an escalating event goes to the Notification Flow Chart.",
+    "quote": "EVENT ESCALATES - Go to Notification Flow Chart",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C9"
+    ],
+    "ambiguity": "No page of this document carries a Notification Flow Chart in its text."
+   }
+  },
+  {
+   "assumption_id": 70,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 13,
+    "kind": "trigger",
+    "subject": "Termination triggers",
+    "statement": "The event is terminated when water has receded and the weather radar and forecast are clear.",
+    "quote": "Water has receded. • Weather radar/forecast is clear.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 71,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 13,
+    "kind": "timing",
+    "subject": "Termination action time of 15 minutes",
+    "statement": "The termination actions carry an expected time delivery of 15 minutes.",
+    "quote": "Expected Actions - Terminate Flood Event (Expected Time Delivery – 15 minutes)",
+    "places": [],
+    "numbers": [
+     {
+      "value": "15",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [],
+    "ambiguity": "'Expected Time Delivery' is not defined."
+   }
+  },
+  {
+   "assumption_id": 72,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 13,
+    "kind": "communication",
+    "subject": "Police secure re-entry",
+    "statement": "The Police Department provides security and credential verification for residents' re-entry.",
+    "quote": "The Police Department will provide security and credential verification for re-entry of residents.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C6"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 73,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 13,
+    "kind": "other",
+    "subject": "Public Works inspects bridges and culverts",
+    "statement": "Public Works checks affected bridges and culverts for visible damage and blockage.",
+    "quote": "The Public Works Department evaluates affected bridges and culverts for visible damage and blockage",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C2"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 74,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 14,
+    "kind": "evacuation_route",
+    "subject": "Flood-safe routes cleared after the event",
+    "statement": "After the event the coordinators confirm flood-safe routes were run by police or fire and are free of standing water.",
+    "quote": "FERP Coordinators confirm flood-safe routes have been run by the Police or Fire Departments and routes are free of standing water.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C2"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 75,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 15,
+    "kind": "road_closure",
+    "subject": "Action-stage announcement areas of concern",
+    "statement": "The public-affairs plan's action-stage announcement names Poss and Evers roads as areas of concern.",
+    "quote": "THE AREAS OF CONCERN INCLUDE POSS AND EVERS ROADS.",
+    "places": [
+     "POSS",
+     "EVERS"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C9"
+    ],
+    "ambiguity": "This announcement is titled 'Action Stage' while the stage is called 'Alert' elsewhere, and unlike the alert announcement on p.7 it omits El Verde Road."
+   }
+  },
+  {
+   "assumption_id": 76,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 15,
+    "kind": "communication",
+    "subject": "Targeted messages by E911",
+    "statement": "Targeted messages to the affected public are sent by E911 mass communication software.",
+    "quote": "Targeted messages to the affected public will be sent (via E911) using mass communication software.",
+    "places": [],
+    "numbers": [],
+    "checks": [],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 77,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Definition of critical facility",
+    "statement": "The plan defines critical facilities as those vital to flood response or crucial to public health and safety, including schools and shelters.",
+    "quote": "Facilities that are vital to flood response activities or crucial to the health and safety of the public before, during, and after a flood, such as a hospital, emergency operations center, electric substation, police station, fire station, nursing home, school, vehicle and equipment storage facility, or shelter.",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C1"
+    ],
+    "ambiguity": "The definition includes schools and shelters, but the list below omits the two school shelters named on p.5."
+   }
+  },
+  {
+   "assumption_id": 78,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Only facilities within the floodplain are listed",
+    "statement": "The plan lists only the critical facilities it identifies within the floodplain.",
+    "quote": "The City of Leon Valley identified only the following Critical Facilities, and contact information within the Floodplain,",
+    "places": [
+     "Floodplain"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1"
+    ],
+    "ambiguity": "The sentence is ambiguous: whether the list is limited to facilities in the floodplain, and by what map, is not stated."
+   }
+  },
+  {
+   "assumption_id": 79,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Leon Valley Fire Station",
+    "statement": "The fire station is at 6300 El Verde Rd and is listed as a critical facility within the floodplain.",
+    "quote": "Fire Station – 6300 El Verde Rd. Leon Valley TX 78238",
+    "places": [
+     "6300 El Verde Rd"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C4",
+     "C7"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 80,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "City Hall and Police Department",
+    "statement": "City Hall and the Police Department are at 6400 El Verde Rd and are listed as critical facilities within the floodplain.",
+    "quote": "City Hall and Police Department – 6400 El Verde Rd. Leon Valley TX 78238",
+    "places": [
+     "6400 El Verde Rd"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C10",
+     "C4"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 81,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Public Works Complex",
+    "statement": "The public works complex is at 6429 Evers Rd and is listed as a critical facility within the floodplain.",
+    "quote": "Public Works Complex – 6429 Evers Rd. Leon Valley TX 78238",
+    "places": [
+     "6429 Evers Rd"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C4",
+     "C7"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 82,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Huebner Well",
+    "statement": "The Huebner Well is at 7520 Huebner Rd and is listed as a critical facility within the floodplain.",
+    "quote": "Huebner Well – 7520 Huebner Rd.",
+    "places": [
+     "7520 Huebner Rd"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C4"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 83,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 16,
+    "kind": "critical_facility",
+    "subject": "Grass Hill Well",
+    "statement": "The Grass Hill Well is at 6210 Grass Hill Dr and is listed as a critical facility within the floodplain.",
+    "quote": "Grass Hill Well – 6210 Grass Hill Dr.",
+    "places": [
+     "6210 Grass Hill Dr"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C4"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 84,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 17,
+    "kind": "communication",
+    "subject": "Notification route map",
+    "statement": "The plan includes a route map for public address notification.",
+    "quote": "6.0 Notification Response Map Route map for PA system notification",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": "The route is only in a map image that needs a human to trace; the section number 6.0 is also used on p.16."
+   }
+  },
+  {
+   "assumption_id": 85,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 18,
+    "kind": "shelter",
+    "subject": "John Marshall High School address",
+    "statement": "The plan gives John Marshall High School's address as 8000 Lobo Lane.",
+    "quote": "The flood safe route to John Marshal High School located at 8000 Lobo Lane",
+    "places": [
+     "John Marshal High School",
+     "8000 Lobo Lane"
+    ],
+    "numbers": [],
+    "checks": [
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "ambiguity": "Spelled 'Marshal' here and 'Marshall' on pp.4-5."
+   }
+  },
+  {
+   "assumption_id": 86,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 18,
+    "kind": "evacuation_route",
+    "subject": "Flood safe route to John Marshall High School",
+    "statement": "A flood safe route to John Marshall High School is identified in the plan.",
+    "quote": "The flood safe route to John Marshal High School located at 8000 Lobo Lane is identified below.",
+    "places": [
+     "John Marshal High School",
+     "8000 Lobo Lane"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C5"
+    ],
+    "ambiguity": "The route is only in a map image that needs a human to trace. It is the only flood safe route the plan shows."
+   }
+  },
+  {
+   "assumption_id": 87,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 18,
+    "kind": "timing",
+    "subject": "Route verification time of 5 minutes",
+    "statement": "The plan estimates 5 minutes to verify the route is clear, confirmed open during the Silver response stage.",
+    "quote": "It takes an estimated 5 minutes to verify that the route is clear and is confirmed open during the Silver Response stage.",
+    "places": [],
+    "numbers": [
+     {
+      "value": "5",
+      "unit": "minutes"
+     }
+    ],
+    "checks": [
+     "C5"
+    ],
+    "ambiguity": null
+   }
+  },
+  {
+   "assumption_id": 88,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 19,
+    "kind": "other",
+    "subject": "Flood inundation maps",
+    "statement": "The plan includes full-city and magnified flood inundation maps whose colours correspond to the FERP stage colours.",
+    "quote": "8.0 Flood Inundation Maps - Flood Inundation Map colors correspond with FERP Colors",
+    "places": [],
+    "numbers": [],
+    "checks": [
+     "C8",
+     "C9"
+    ],
+    "ambiguity": "The maps are images; their source, depth basis and scenario are not stated in the text."
+   }
+  },
+  {
+   "assumption_id": 89,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 21,
+    "kind": "timing",
+    "subject": "Annual test log",
+    "statement": "The plan's annual test log has its first entry dated 02/10/2016.",
+    "quote": "9.0 Annual Test Log Date Evaluator 02/10/2016",
+    "places": [],
+    "numbers": [
+     {
+      "value": "02/10/2016",
+      "unit": "date"
+     }
+    ],
+    "checks": [
+     "C9"
+    ],
+    "ambiguity": "The log lists three tests (02/10/2016, 10/30/2023, 07/15/2025) against a stated annual requirement."
+   }
+  },
+  {
+   "assumption_id": 90,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "communication",
+    "subject": "Public address route: Poss to Hoofs",
+    "statement": "Police and Fire announce by vehicle public address along low-lying areas including Poss, Canterfield, Trotter, Balky, Sulky, Pacer and Hoofs.",
+    "quote": "the Police and Fire Department will notify, by vehicle’s Public Address system, driving along the low-lying areas, to include Poss, Canterfield, Trotter, Balky, Sulky, Pacer, Hoofs, El Verde, Sunlight Drive, Horse Tail, Aids Drive, Seneca and the area in and around Zarzamora Creek.",
+    "places": [
+     "Poss",
+     "Canterfield",
+     "Trotter",
+     "Balky",
+     "Sulky",
+     "Pacer",
+     "Hoofs"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C5"
+    ],
+    "ambiguity": "The route itself is on a map (p.17) that needs a human to trace. The plan says 'See 6.0 Notification Route Map' but p.16 is also numbered 6.0 (Critical Facilities). Most street names have no suffix."
+   }
+  },
+  {
+   "assumption_id": 91,
+   "payload": {
+    "plan_id": "8da3da70fbda",
+    "page": 6,
+    "kind": "communication",
+    "subject": "Public address route: El Verde to Zarzamora Creek",
+    "statement": "Police and Fire announce by vehicle public address along low-lying areas including El Verde, Sunlight Drive, Horse Tail, Aids Drive, Seneca and the area around Zarzamora Creek.",
+    "quote": "the Police and Fire Department will notify, by vehicle’s Public Address system, driving along the low-lying areas, to include Poss, Canterfield, Trotter, Balky, Sulky, Pacer, Hoofs, El Verde, Sunlight Drive, Horse Tail, Aids Drive, Seneca and the area in and around Zarzamora Creek.",
+    "places": [
+     "El Verde",
+     "Sunlight Drive",
+     "Horse Tail",
+     "Aids Drive",
+     "Seneca",
+     "Zarzamora Creek"
+    ],
+    "numbers": [],
+    "checks": [
+     "C2",
+     "C5"
+    ],
+    "ambiguity": "The route itself is on a map (p.17) that needs a human to trace. The plan says 'See 6.0 Notification Route Map' but p.16 is also numbered 6.0 (Critical Facilities). Most street names have no suffix."
+   }
+  }
+ ]
+}
