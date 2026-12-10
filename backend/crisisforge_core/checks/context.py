@@ -31,6 +31,7 @@ class Location:
     source_ref: str | None
     label: str | None
     reviewer: str
+    moved_by: str | None = None    # "A-3" when an accepted amendment moved this place (plan versions)
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,15 @@ class Assumption:
         """What the plan says here: the printed quote, or, once an accepted amendment rewrote this assumption, the
         amended statement (the quote stays for traceability but is no longer what the plan says)."""
         return self.statement if self.amendment else self.quote
+
+    @property
+    def name(self) -> str:
+        """The plan's name for the thing, plus where an accepted amendment moved it, for headlines: after a move the
+        plan's own name (say "DPS office") no longer describes the place being checked."""
+        loc = self.location
+        if loc is not None and loc.moved_by:
+            return f"{self.subject}, moved to {loc.label or 'a new site'} by {loc.moved_by}"
+        return self.subject
 
     @property
     def text(self) -> str:

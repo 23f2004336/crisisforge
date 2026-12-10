@@ -64,7 +64,7 @@ def assess(ctx: Context, a, stages: dict[int, str]) -> Draft:
         what = f"it is outside {phrase} and keeps road access to the shelters"
     else:
         what = base.headline.split(": ", 1)[1]
-    headline = f"Staging area {a.subject} (p.{a.page}{when}): {what}"
+    headline = f"Staging area {a.name} (p.{a.page}{when}): {what}"
 
     measurements = [m("plan stage that activates it (read from the page)", stage or "not stated"),
                     m("footprint source", how), m("share of footprint inside hazard", share * 100, "%"),

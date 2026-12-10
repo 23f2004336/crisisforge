@@ -150,7 +150,7 @@ def conflicts(ctx: Context, stages: dict[int, str], roads: Roads) -> list[Draft]
             in_hz = sum(lengths.get(n, (0.0, 0.0))[0] for n in osm)
             out.append(Draft(
                 key=f"C8:conflict:a{d.id}:{street}", severity=Severity.HIGH, verdict="depends_on_closed_road",
-                headline=(f"{d.subject} ({d.kind.replace('_', ' ')}, {stages[d.page].title()} stage, p.{d.page}) is "
+                headline=(f"{d.name} ({d.kind.replace('_', ' ')}, {stages[d.page].title()} stage, p.{d.page}) is "
                           f"described by '{street.title()}', but the plan closes {', '.join(osm)} from the "
                           f"{stages[first.page].title()} stage (p.{first.page})"),
                 sources=[d, *sorted(before, key=lambda c: c.id)],

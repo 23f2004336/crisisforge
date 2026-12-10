@@ -13,7 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from crisisforge_core.checks import engine
@@ -47,6 +47,32 @@ def build_router(get_conn: Callable, gpkg: Path, aoi: AreaOfInterest, model_dir:
     def runs(plan_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
         items = engine.list_runs(conn, plan_id)
         return {"count": len(items), "runs": items}
+
+    @router.get("/runs/{run_id}/findings/{number}/bundle")
+    def bundle(run_id: str, number: int, conn: sqlite3.Connection = Depends(get_conn)) -> Response:
+        """Zip with the finding, its run basis, data sources, evidence and hazard GeoJSON and a reproduce script."""
+        from crisisforge_core.report import bundle as bundles
+
+        try:
+            data = bundles.build(conn, run_id, number, gpkg=gpkg, model_dir=model_dir, manifest_path=manifest_path,
+                                 measure_crs=aoi.measure_crs)
+        except bundles.BundleError as e:
+            raise HTTPException(404, str(e)) from e
+        name = f"crisisforge_{run_id}_F-{number:02d}.zip"
+        return Response(data, media_type="application/zip",
+                        headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+    @router.get("/runs/{run_id}/findings/{number}/reproduce")
+    def reproduce(run_id: str, number: int, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+        """Re-derive one finding from scratch and compare it byte for byte with the stored one (writes nothing)."""
+        from crisisforge_core.report import bundle as bundles
+
+        with lock:
+            try:
+                return bundles.reproduce(conn, run_id, number, gpkg=gpkg, model_dir=model_dir,
+                                         manifest_path=manifest_path)
+            except bundles.BundleError as e:
+                raise HTTPException(404, str(e)) from e
 
     @router.get("/runs/{run_id}/report")
     def report(run_id: str, compare: str | None = None, redact: bool = True,

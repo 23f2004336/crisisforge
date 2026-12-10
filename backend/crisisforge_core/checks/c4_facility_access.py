@@ -99,7 +99,7 @@ def assess(ctx: Context, a, kind_label: str, exposure_of=None) -> Draft:
         detail = (f"the trip {r.direction} {r.target} grows from {r.base_s / 60:.1f} to {r.flood_s / 60:.1f} min")
     else:
         detail = "every trip to and from the shelters keeps a route without a material detour"
-    headline = f"{a.subject} ({kind_label}, p.{a.page}) with roads in {phrase} removed: {detail}"
+    headline = f"{a.name} ({kind_label}, p.{a.page}) with roads in {phrase} removed: {detail}"
 
     measurements = [m("nearest intersection to the location", snap_m, "m"), *access.describe(rows),
                     m("residents at risk reachable from it: baseline / flooded",

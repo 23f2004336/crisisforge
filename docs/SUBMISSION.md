@@ -28,6 +28,9 @@ each part is done by the side that is good at it:
    in a manifest. Each finding carries its source quote and page, computed evidence with a map, a named method,
    a confidence level computed from its weakest input, a robustness test (location moved 15 m, flood edge moved
    ±10 m), its limitations and a command that reproduces it. Same inputs give the same run id and identical bytes.
+   Each finding also downloads as a **reproducibility bundle**: its exact inputs, data sources with hashes, evidence and
+   hazard GeoJSON for QGIS, and a script that re-derives it and compares it byte for byte ("Re-derive now" does the
+   same in the workbench).
 4. **Fix and re-run.** Claude may propose an amendment that answers a finding (reword a timing, move a staging area
    to a mapped feature, never to coordinates it makes up). Only a person can accept, which creates a new frozen plan
    version. Re-running and diffing the two runs shows, finding by finding, what was resolved, what got better or

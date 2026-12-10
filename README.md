@@ -181,6 +181,15 @@ In the workbench: "2 · Findings" → choose a scenario → Run checks. A plan n
   and its reproduce command, then the datasets with licences and hashes from the manifest. It computes nothing new.
 * **Claude Code commands**: `/crisisforge:stress-test [plan] [scenario]` runs the checks and submits a cited summary;
   `/crisisforge:propose-fixes [run]` drafts amendments for a person to accept, then re-runs and compares.
+* **Reproducibility bundle** (`crisisforge_core/report/bundle.py`): every finding has "Download reproducibility bundle"
+  (`GET /runs/{id}/findings/{n}/bundle`), a zip with the stored finding, the run basis (the exact verified assumptions,
+  scenario, data hashes, versions and parameters), the data sources with licences and hashes, the evidence and nearby
+  hazard as GeoJSON (open in QGIS), SHA256SUMS and a `reproduce.py`. "Re-derive now" (`GET .../reproduce`, or
+  `python scripts/reproduce_finding.py --run <id> --finding F-04 [--bundle out.zip]`) rebuilds the run from the pinned
+  data, checks the run id and compares the finding byte for byte. It writes nothing. If the review state changed
+  since a run that was not on a frozen version, it says so instead of reporting a match.
+* **Moved places are named**: after an accepted relocation, headlines read "DPS office, moved to Leon Valley Elementary
+  School by A-1", so the plan's old name never stands for the new site (engine-4).
 * **Seed** (`data/seed/`, `scripts/load_seed.py`): the AI extraction, without any human decision, so a fresh clone can
   run the demo. Every item passes the gates again against the downloaded PDF.
 

@@ -15,6 +15,7 @@
 | 0:50 | Tab 2 · Findings. Point at the scenario: FEMA 1% | "Now deterministic code checks only the verified assumptions against FEMA flood zones, the road network and Census population. 21 findings. Claude did not write any of them." |
 | 1:05 | Click F-01 (critical) | "Both command facilities, the fire station and city hall, are inside the 1% annual-chance zone. Every finding shows its source quote, the evidence, the method, a confidence level and its limitations." |
 | 1:20 | Click F-04 → "Show evidence on the map" | "The plan's flood-safe route only exists as a map image, so a person traced it. The route crosses the flood zone for 253 metres on two streets, shown in red. Bridges are tested both open and closed." |
+| 1:30 | Scroll down in F-04 → click "Re-derive now" (about 20 s; keep talking) | "Any finding can be re-derived from scratch, and downloaded as a bundle with its exact inputs and data hashes." When it shows "Reproduced … byte-identical", move on. |
 | 1:35 | Scroll to the timing finding (F-11) | "The plan allows 5 minutes to confirm that route. Even at free-flow speed it takes 9.7 minutes to drive." |
 | 1:45 | Tab 3 · Fix & compare. Point at A-1 and A-2 | "Claude, through MCP, proposed two fixes. Each must cite the finding it answers, and its reasoning passed a citation check. Claude cannot accept them. Only a person can." |
 | 2:00 | Accept A-2, then A-1. "Check a version" → v3 → Run | "I accept both. That freezes a new plan version, and the checks re-run on it." |

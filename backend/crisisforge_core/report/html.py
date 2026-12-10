@@ -209,7 +209,9 @@ def render(run: dict, plan: dict, manifest: dict, *, narratives: list[dict] = ()
             out.append("<p class='small'><b>Changes under perturbation</b>: " +
                        e("; ".join(f"{t['perturbation']} → {t['verdict']}" for t in flips)) + "</p>")
         out.append("<p class='small'><b>Limitations</b>: " + e(" ".join(f["limitations"])) + "</p>")
-        out.append(f"<p class='small'><b>Reproduce</b>: <code>{e(f['reproduce']['command'])}</code></p></div>")
+        out.append(f"<p class='small'><b>Reproduce</b>: <code>{e(f['reproduce']['command'])}</code> · "
+                   f"<a href='/runs/{e(run['run_id'])}/findings/{f['number']}/bundle'>reproducibility bundle (zip)</a>"
+                   f"</p></div>")
     if run.get("skipped"):
         out.append("<h2>Not checked</h2><ul class='small'>" + "".join(
             f"<li>{e(s['check_id'])} #{e(s['assumption_id'])} {e(s['subject'])}: {e(s['reason'])}</li>"

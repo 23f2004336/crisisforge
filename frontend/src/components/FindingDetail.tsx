@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { api } from "../api";
 import type { Finding, Measurement } from "../types";
 import { Badge, type Provenance } from "./Badge";
 
@@ -92,6 +94,36 @@ export function FindingDetail({ f, onShowPage, onShowOnMap, fix }: Props) {
       <h3>Reproduce</h3>
       <code className="formula">{f.reproduce.command}</code>
       <div className="small muted">Run {f.run_id} · finding {f.finding_id}. {f.reproduce.note}</div>
+      <Reproduce f={f} />
     </section>
+  );
+}
+
+/** Re-derive the finding from scratch on the server (read-only) and offer the self-contained bundle. */
+function Reproduce({ f }: { f: Finding }) {
+  const [state, setState] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setState(null), [f.run_id, f.number]);
+  const check = async () => {
+    setBusy(true);
+    try {
+      const r = await api.reproduce(f.run_id, f.number);
+      setState(r.status === "reproduced"
+        ? "Reproduced: re-computed from the pinned data, this finding and the whole run are byte-identical."
+        : `${r.status}: ${r.detail ?? (r.changed ? `changed: ${r.changed.join(", ")}` : "the result differs")}`);
+    } catch (e) {
+      setState(`Could not re-derive: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="reproduce-actions">
+      <button onClick={check} disabled={busy}>{busy ? "Re-deriving (about 20 s)…" : "Re-derive now"}</button>
+      <a href={api.bundleUrl(f.run_id, f.number)} download>Download reproducibility bundle (.zip)</a>
+      {state && <div className={`small ${state.startsWith("Reproduced") ? "ok" : "warn"}`}>{state}</div>}
+      <div className="small muted">The bundle holds the finding, the exact inputs, data sources with hashes, evidence and
+        hazard GeoJSON (open in QGIS) and a script that re-derives it.</div>
+    </div>
   );
 }

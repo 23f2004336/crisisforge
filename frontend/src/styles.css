@@ -250,3 +250,6 @@ blockquote.amended { border-left-color: #16a34a; background: #f0fdf4; }
 
 .redact-toggle { font-size: 12px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .report-link { display: block; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.reproduce-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.reproduce-actions .small { flex-basis: 100%; }
+.reproduce-actions .ok { color: #166534; }

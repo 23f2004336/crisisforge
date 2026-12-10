@@ -74,6 +74,8 @@ def test_the_diff_reports_what_each_amendment_really_did(loop):
     staging = rows["C7:a64"]
     assert staging["status"] == "unchanged" and staging["after"]["verdict"] == "detour"   # moving it did not fix it
     assert staging["after"]["amendments"] == ["A-1"] and staging["measurements_changed"]
+    assert "moved to Leon Valley Elementary School by A-1" in staging["after"]["headline"]
+    assert "moved to" not in staging["before"]["headline"]
     others = [r for k, r in rows.items() if k not in ("C5:timing:a86:a87", "C7:a64")]
     assert all(r["status"] == "unchanged" for r in others)
     assert loop["d"]["counts"]["resolved"] == 1 and loop["d"]["warnings"] == []

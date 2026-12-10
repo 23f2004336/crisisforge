@@ -72,7 +72,7 @@ def run(ctx: Context) -> list[Draft]:
         severity, lead = Severity.INFO, f"None of the {len(located)} located command facilities is inside {phrase}"
     if pairs:
         a, b, d = min(pairs, key=lambda t: t[2])
-        lead += f"; {a.subject} and {b.subject} are {d:,.0f} m apart"
+        lead += f"; {a.name} and {b.name} are {d:,.0f} m apart"
         if n_in == 0 and severity == Severity.INFO:
             severity = Severity.MEDIUM
 

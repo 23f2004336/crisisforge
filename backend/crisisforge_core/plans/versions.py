@@ -132,7 +132,8 @@ def to_record(a: Assumption) -> dict:
             "numbers": [list(n) for n in a.numbers], "corrected": a.corrected, "reviewer": a.reviewer,
             "location": None if loc is None else {"lon": loc.lon, "lat": loc.lat, "method": loc.method,
                                                   "source_ref": loc.source_ref, "label": loc.label,
-                                                  "reviewer": loc.reviewer},
+                                                  "reviewer": loc.reviewer,
+                                                  **({"moved_by": loc.moved_by} if loc.moved_by else {})},
             "route": a.route, "amendment": a.amendment}
 
 
@@ -142,7 +143,8 @@ def from_record(r: dict) -> Assumption:
                       ai_statement=r["ai_statement"], quote=r["quote"], places=tuple(r["places"]),
                       numbers=tuple(tuple(n) for n in r["numbers"]), corrected=r["corrected"], reviewer=r["reviewer"],
                       location=None if loc is None else Location(loc["lon"], loc["lat"], loc["method"],
-                                                                 loc["source_ref"], loc["label"], loc["reviewer"]),
+                                                                 loc["source_ref"], loc["label"], loc["reviewer"],
+                                                                 loc.get("moved_by")),
                       route=r["route"], amendment=r.get("amendment"))
 
 
@@ -178,7 +180,7 @@ def apply_change(records: list[dict], change: Change, amendment_id: int, accepte
     if change.action == "relocate":
         if r["kind"] not in PLACEABLE:
             raise AmendError(f"a {r['kind']} assumption has no location to move")
-        r["location"] = _location(change.location, accepted_by)
+        r["location"] = {**_location(change.location, accepted_by), "moved_by": tag}
     if change.statement is not None:
         r["statement"] = change.statement
     if change.subject is not None:

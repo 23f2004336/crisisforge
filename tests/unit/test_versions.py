@@ -70,6 +70,9 @@ def test_fix_and_rerun_loop_classifies_every_change(world):
     # out of the zone, but it snaps to the fire station's intersection (node 2, 300.7 m): the same hand-computed
     # 2.5 -> 4.7 min detour, so high -> medium: better, not resolved
     assert status["C7:a6"] == "better" and "grows from 2.5 to 4.7 min" in after["C7:a6"]["headline"]
+    # the headline names the new site, so "moved" is never mistaken for the plan's original place
+    assert ", moved to " in after["C7:a6"]["headline"] and " by A-2 (p." in after["C7:a6"]["headline"]
+    assert "moved to" not in _by_key(run1)["C7:a6"]["headline"]
     assert status["C1:a10"] == "dropped" and status["C4:a10"] == "dropped"
     assert status["C7:a100004"] == "new"
     assert all(status[k] == "unchanged" for k in ("C3:capacity", "C9:test-cadence"))

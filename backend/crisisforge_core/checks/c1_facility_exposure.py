@@ -40,13 +40,13 @@ def assess_one(ctx: Context, a) -> Draft:
     phrase = common.hazard_phrase(ctx.hazard)
     label = KINDS[a.kind]
     if verdict == "inside":
-        headline = f"{a.subject} ({label}, p.{a.page}) is inside {phrase}: {share:.0%} of its footprint ({area:,.0f} m²)"
+        headline = f"{a.name} ({label}, p.{a.page}) is inside {phrase}: {share:.0%} of its footprint ({area:,.0f} m²)"
         severity = INSIDE_SEVERITY[a.kind]
     elif verdict == "near":
-        headline = f"{a.subject} ({label}, p.{a.page}) is outside {phrase} but only {dist:,.0f} m from its edge"
+        headline = f"{a.name} ({label}, p.{a.page}) is outside {phrase} but only {dist:,.0f} m from its edge"
         severity = Severity.MEDIUM
     else:
-        headline = f"{a.subject} ({label}, p.{a.page}) is outside {phrase} ({dist:,.0f} m from its edge)"
+        headline = f"{a.name} ({label}, p.{a.page}) is outside {phrase} ({dist:,.0f} m from its edge)"
         severity = Severity.INFO
 
     measurements = [m("footprint source", how), m("footprint area", geom.area, "m²"),

@@ -30,7 +30,7 @@ from crisisforge_core.config import DEFAULT_AOI, AreaOfInterest
 from crisisforge_core.scenario import store as scenario_store
 from crisisforge_core.scenario.model import ModelPaths
 
-ENGINE_VERSION = "engine-3"
+ENGINE_VERSION = "engine-4"  # engine-4: headlines name the site an accepted amendment moved a place to
 SEVERITY_ORDER = [Severity.CRITICAL, Severity.HIGH, Severity.MEDIUM, Severity.INFO]
 DEFAULT_PARAMS = {
     "shift_m": 15.0,             # robustness: location moved this far north, east, south and west

@@ -64,6 +64,10 @@ export const api = {
     req<RunSummary>(`/plans/${encodeURIComponent(pid)}/runs`, { method: "POST", body: json(body) }),
   runs: (pid: string) => req<{ count: number; runs: RunSummary[] }>(`/plans/${encodeURIComponent(pid)}/runs`),
   run: (runId: string) => req<Run>(`/runs/${encodeURIComponent(runId)}`),
+  bundleUrl: (runId: string, n: number) => `/runs/${encodeURIComponent(runId)}/findings/${n}/bundle`,
+  reproduce: (runId: string, n: number) =>
+    req<{ status: string; finding_identical?: boolean; whole_run_identical?: boolean; detail?: string; changed?: string[] }>(
+      `/runs/${encodeURIComponent(runId)}/findings/${n}/reproduce`),
   matchRoute: (pid: string, id: number, waypoints: [number, number][]) =>
     req<RouteMatch>(`${a(pid, id)}/route/match`, { method: "POST", body: json({ waypoints }) }),
   confirmRoute: (pid: string, id: number, body: { waypoints: [number, number][]; reviewer: string; note?: string }) =>
